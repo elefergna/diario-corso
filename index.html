@@ -19,7 +19,7 @@ nav a.on{background:var(--ac);border-color:var(--ac);color:#fff}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
 .mu{color:var(--mu);font-size:.85rem}
 button,.btn{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:9px;padding:8px 13px;cursor:pointer;text-decoration:none;display:inline-block}
-button.p{background:var(--ac);border-color:var(--ac);color:#fff}button.d{color:var(--wa)}button.s{padding:4px 9px;font-size:.82rem}
+button:disabled{opacity:.4;cursor:default}button.p{background:var(--ac);border-color:var(--ac);color:#fff}button.d{color:var(--wa)}button.s{padding:4px 9px;font-size:.82rem}
 input,select,textarea{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:9px;padding:9px 10px;width:100%}
 textarea{min-height:130px;resize:vertical}
 .print-item{padding:9px 0;border-top:1px solid var(--bd);overflow-wrap:anywhere}
@@ -72,19 +72,22 @@ const KC=['','#d6453d','#e67e22','#f1c40f','#2e9664','#3484d6','#8e5fc4'];
 const LV=['Va bene','Da seguire','Ha bisogno di aiuto'];
 const T=(id,n,h)=>({id,n,h});
 const OLD_END='2027-02-11',COURSE_END='2027-02-22';
-const DEF={courseExtension:true,start:'2026-11-04',end:COURSE_END,weekly:{1:4,3:4,4:3},
+const DEF={topicRevision:1,courseExtension:true,start:'2026-11-04',end:COURSE_END,weekly:{1:4,3:4,4:3},
  closures:[{a:'2026-12-07',b:'2026-12-07',l:'Niente lezione'},{a:'2026-12-24',b:'2027-01-06',l:'Scuola chiusa'}],
- modules:[
- {id:'m1',n:'Introduzione alla lingua italiana',h:50,t:[T('t1','Alfabeto e pronuncia',14),T('t2','Saluti e presentazioni',14),T('t3','Numeri e colori',11),T('t4','Giorni della settimana e mesi dell’anno',11)]},
- {id:'m2',n:'Grammatica essenziale, lessico e comunicazione di base',h:65,t:[T('t5','Articoli determinativi e indeterminativi',6),T('t6','Pronomi personali',4),T('t7','Verbi essere e avere',6),T('t8','Presente indicativo: verbi regolari e alcuni irregolari',8),T('t9','Espressioni di cortesia',3),T('t10','Fare acquisti e ordinare al ristorante',6),T('t11','Chiedere e dare indicazioni',5),T('t12','La famiglia e gli amici',5),T('t13','La casa e gli oggetti di uso comune',5),T('t14','Il cibo e le bevande',5),T('t15','Luoghi in città: negozi, ristoranti, mezzi di trasporto',6),T('t16','Formulare domande e risposte semplici',6)]},
- {id:'m3',n:'Attività interattive e apprendimento',h:35,t:[T('t17','Attività interattive su contenuti già svolti',35)]}]};
+ modules:[{"id": "m1", "n": "Introduzione alla lingua italiana", "h": 50, "t": [{"id": "t1", "n": "Alfabeto e pronuncia", "h": 28.5}, {"id": "t2", "n": "Saluti e presentazioni", "h": 7}, {"id": "t3", "n": "Numeri e colori", "h": 5}, {"id": "t4", "n": "Giorni della settimana e mesi dell’anno", "h": 2.5}, {"id": "t18", "n": "Materiale scolastico", "h": 2}, {"id": "t19", "n": "Oggetti quotidiani", "h": 2}, {"id": "t16", "n": "Formulare domande e risposte semplici", "h": 3}]}, {"id": "m2", "n": "Grammatica essenziale, lessico e comunicazione di base", "h": 65, "t": [{"id": "t20", "n": "Genere e numero", "h": 3}, {"id": "t5", "n": "Articoli determinativi e indeterminativi", "h": 3}, {"id": "t6", "n": "Pronomi personali", "h": 1}, {"id": "t21", "n": "Aggettivi", "h": 1}, {"id": "t7", "n": "Verbi essere e avere", "h": 4}, {"id": "t22", "n": "Verbi frequenti", "h": 5}, {"id": "t8", "n": "Presente indicativo: verbi regolari e alcuni irregolari", "h": 3}, {"id": "t9", "n": "Espressioni di cortesia", "h": 1}, {"id": "t23", "n": "Descrizione personale", "h": 4}, {"id": "t12", "n": "La famiglia e gli amici", "h": 2}, {"id": "t13", "n": "La casa e gli oggetti di uso comune", "h": 4}, {"id": "t24", "n": "Routine quotidiana", "h": 4}, {"id": "t14", "n": "Il cibo e le bevande", "h": 4}, {"id": "t10", "n": "Fare la spesa", "h": 4}, {"id": "t25", "n": "Ordinare al ristorante", "h": 2}, {"id": "t26", "n": "Corpo e salute", "h": 5}, {"id": "t27", "n": "Documenti e moduli", "h": 4}, {"id": "t28", "n": "Lavoro", "h": 2}, {"id": "t15", "n": "Luoghi in città, negozi e mezzi di trasporto", "h": 3}, {"id": "t11", "n": "Chiedere e dare indicazioni", "h": 2}, {"id": "t29", "n": "Riconoscere cartelli e istruzioni", "h": 4}]}, {"id": "m3", "n": "Attività interattive e apprendimento", "h": 35, "t": [{"id": "t17", "n": "Attività interattive su contenuti già svolti", "h": 35}]}]};
 const COL={entries:'entries',students:'students',diff:'difficulties'};
 let DB=null,S={config:null,entries:{},students:{},diff:{}},loaded=false,month=null,edit={},pending=false,armed=null;
 function updateCourseConfig(c){
- if(!c||c.courseExtension)return c;
- return {...c,courseExtension:true,end:c.end===OLD_END?COURSE_END:c.end,
-  modules:c.modules.map(m=>m.id==='m3'?{...m,h:m.h===20?35:m.h,
-   t:m.t.map(t=>t.id==='t17'&&t.h===20?{...t,h:35}:t)}:m)};
+ if(!c)return c;
+ if(!c.courseExtension)c={...c,courseExtension:true,end:c.end===OLD_END?COURSE_END:c.end};
+ if(c.topicRevision===1)return c;
+ const known=new Set(DEF.modules.flatMap(m=>m.t.map(t=>t.id)));
+ const modules=DEF.modules.map(template=>{
+  const old=c.modules.find(m=>m.id===template.id);
+  return {...old,...template,t:[...template.t.map(t=>({...t})),
+   ...(old?.t||[]).filter(t=>!known.has(t.id))]};
+ });
+ return {...c,topicRevision:1,modules:[...modules,...c.modules.filter(m=>!modules.some(x=>x.id===m.id))]};
 }
 const cfg=()=>S.config||DEF;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -98,7 +101,26 @@ const em=e=>e.mn!=null?+e.mn:Math.round((+e.h||0)*60);
 const fm=m=>{m=Math.round(m);const h=Math.floor(m/60),r=m%60;return h&&r?h+' h '+r+' min':h?h+' h':r+' min'};
 const fs=d=>{const x=pd(d);return GI[x.getDay()].slice(0,3)+' '+x.getDate()+' '+MESI[x.getMonth()].slice(0,3)};
 const tname=id=>(topics().find(t=>t.id===id)||{n:''}).n;
-function entriesOn(d){return Object.entries(S.entries).filter(([,e])=>e.date===d).map(([id,e])=>({id,...e}))}
+function entriesOn(d){
+ return Object.entries(S.entries).filter(([,e])=>e.date===d).map(([id,e])=>({id,...e}));
+}
+function orderedEntriesOn(d){
+ const entries=entriesOn(d),positions=new Map(entries.map((e,i)=>[e.id,i]));
+ return entries.sort((a,b)=>(Number.isFinite(a.order)?a.order:positions.get(a.id))-
+  (Number.isFinite(b.order)?b.order:positions.get(b.id))||positions.get(a.id)-positions.get(b.id));
+}
+function nextEntryOrder(d){
+ return Math.max(-1,...orderedEntriesOn(d).map((e,i)=>Number.isFinite(e.order)?e.order:i))+1;
+}
+function reorderEntry(id,direction){
+ return apply(()=>{
+  const entry=S.entries[id];if(!entry)return;
+  const entries=orderedEntriesOn(entry.date),from=entries.findIndex(e=>e.id===id),to=from+direction;
+  if(to<0||to>=entries.length)return;
+  [entries[from],entries[to]]=[entries[to],entries[from]];
+  entries.forEach((e,i)=>{S.entries[e.id]={...S.entries[e.id],order:i}});
+ });
+}
 function fmt(d){const x=pd(d);return GI[x.getDay()]+' '+x.getDate()+' '+MESI[x.getMonth()]+' '+x.getFullYear()}
 /* ---- storage (GitHub) ---- */
 const CK='dc3-cfg',DK='dc3-data';
@@ -300,10 +322,14 @@ function entryColors(id,k){
  ${k?`<button type="button" class="s" data-a="color" data-id="${esc(id)}" data-v="0">Togli colore</button>`:''}</div>`;
 }
 function entryCard(e,link){const k=+e.k||0;
+ const day=route().v==='giorno'?orderedEntriesOn(e.date):[],position=day.findIndex(x=>x.id===e.id);
  return`<div class="c en" style="border-left-color:${k?KC[k]:'var(--bd)'}"><div class="row sp"><span><span class="pill ${e.s==='f'?'':'p'}">${e.s==='f'?'Fatto':'Da fare'}</span> ${em(e)?`<span class="mu">${fm(em(e))}</span>`:''}</span>
  <span class="row" style="gap:5px">${link?`<button class="s" data-a="go" data-d="${e.date}">Apri giorno</button>`:''}<button class="s" data-a="ee" data-id="${e.id}" data-d="${e.date}">Modifica</button><button class="s d" data-a="de" data-id="${e.id}">Elimina</button></span></div>
  <div class="row" style="margin-top:8px">${e.s==='f'?`<button class="s" data-a="sp" data-id="${e.id}">Rimetti da fare</button>`:`<button class="s p" data-a="sf" data-id="${e.id}">Segna come fatta</button>`}<button class="s" data-a="mv" data-id="${e.id}">Cambia giorno</button></div>
  ${entryColors(e.id,k)}
+ ${day.length?`<div class="row" style="margin-top:8px" role="group" aria-label="Ordine della nota">
+ <button type="button" class="s" data-a="reorder" data-id="${e.id}" data-v="-1" ${position===0?'disabled':''} aria-label="Sposta nota in alto">↑ Su</button>
+ <button type="button" class="s" data-a="reorder" data-id="${e.id}" data-v="1" ${position===day.length-1?'disabled':''} aria-label="Sposta nota in basso">↓ Giù</button></div>`:''}
  ${edit.mv===e.id?`<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)"><label>Sposta a una lezione</label><select data-mvsel><option value="">— scegli una lezione —</option>${lessons().map(l=>`<option value="${l.d}">${fs(l.d)} (${l.h} h)${l.d===e.date?' · giorno attuale':''}</option>`).join('')}</select><label>…oppure un’altra data</label><input type="date" data-mvdate><div class="row" style="margin-top:10px"><button class="s p" data-a="mvok" data-id="${e.id}">Sposta</button><button class="s" data-a="mvx">Annulla</button></div></div>`:''}
  ${link?`<div class="mu" style="margin-top:4px">${fmt(e.date)}</div>`:''}
  ${e.u?`<div style="margin-top:4px;font-weight:600">${esc(tname(e.u))}</div>`:''}
@@ -311,7 +337,7 @@ function entryCard(e,link){const k=+e.k||0;
  <div class="row">${attachmentButtons(e.id)}</div>${e.print?'<span class="mu">Da stampare</span>':''}</div>`}
 function vDay(d){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return'<p>Data non valida.</p>';
- const hr=hoursOn(d),cl=closure(d),es=entriesOn(d).sort((a,b)=>(a.s>b.s?-1:1));
+ const hr=hoursOn(d),cl=closure(d),es=orderedEntriesOn(d);
  const L=lessons(),i=L.findIndex(l=>l.d>=d),pr=[...L].reverse().find(l=>l.d<d),nx=L.find(l=>l.d>d);
  return`<div class="row sp" style="margin-bottom:8px"><a class="btn" href="#calendario">‹ Calendario</a><span class="row" style="gap:6px">${pr?`<a class="btn" href="#giorno-${pr.d}">‹ Lezione prec.</a>`:''}${nx?`<a class="btn" href="#giorno-${nx.d}">Lezione succ. ›</a>`:''}</span></div>
  <div class="c"><h2 style="margin:0;text-transform:capitalize">${fmt(d)}</h2><p class="mu" style="margin:4px 0 0">${hr?`Lezione di ${hr} ore`:cl?esc(cl.l):'Nessuna lezione in calendario'}${d===today()?' · oggi':''}${es.length?` · in programma ${fm(es.reduce((a,x)=>a+em(x),0))}`:''}</p></div>
@@ -373,12 +399,13 @@ document.addEventListener('click',async ev=>{
   }
  }
  else if(a==='file'){await openAttachment(id,el.dataset.name)}
+ else if(a==='reorder'){const direction=Number(el.dataset.v);if(direction===-1||direction===1)await reorderEntry(id,direction)}
  else if(a==='printed'){await apply(()=>{if(S.entries[id])S.entries[id]={...S.entries[id],print:false}})}
  else if(a==='qm'){el.closest('form').querySelector('[name=mn]').value=el.dataset.v}
  else if(a==='sf'||a==='sp'){const x=S.entries[id];if(x){await put('entries',id,{...x,s:a==='sf'?'f':'p'});toast(a==='sf'?'Segnata come fatta':'Rimessa da fare')}}
  else if(a==='mv'){edit.mv=edit.mv===id?null:id;render()}
  else if(a==='mvx'){edit.mv=null;render()}
- else if(a==='mvok'){const bx=el.parentElement.parentElement,nd=bx.querySelector('[data-mvdate]').value||bx.querySelector('[data-mvsel]').value,x=S.entries[id];if(!nd)return toast('Scegli prima una data');if(x){edit.mv=null;await put('entries',id,{...x,date:nd});toast('Spostata a '+fmt(nd))}}
+ else if(a==='mvok'){const bx=el.parentElement.parentElement,nd=bx.querySelector('[data-mvdate]').value||bx.querySelector('[data-mvsel]').value,x=S.entries[id];if(!nd)return toast('Scegli prima una data');if(x){edit.mv=null;await put('entries',id,{...x,date:nd,order:nextEntryOrder(nd)});toast('Spostata a '+fmt(nd))}}
  else if(a==='ce'){edit.entry=null;render()}
  else if(a==='de')arm('de'+id,async()=>{
   const names=filesFor(id);
@@ -417,7 +444,8 @@ document.addEventListener('submit',async ev=>{
   save.disabled=true;
   try{if(files.length||removed.length)await saveAttachments(id,files,removed)}
   catch(e){save.disabled=false;toast('Impossibile salvare gli allegati in questo browser');return}
-  if(await put('entries',id,{date:v.date,u:v.u,mn:Math.max(0,Math.round(+v.mn)||0),s:v.s,t:v.t.trim(),m:v.m.trim(),print:v.print==='on',k:+v.k||0})){edit.entry=null;toast('Salvato');if(route().v==='nota'){edit.nd=v.date;location.hash='giorno-'+v.date}else render()}
+  const old=S.entries[id],order=old?.date===v.date?(old.order??orderedEntriesOn(v.date).findIndex(e=>e.id===id)):nextEntryOrder(v.date);
+  if(await put('entries',id,{order,date:v.date,u:v.u,mn:Math.max(0,Math.round(+v.mn)||0),s:v.s,t:v.t.trim(),m:v.m.trim(),print:v.print==='on',k:+v.k||0})){edit.entry=null;toast('Salvato');if(route().v==='nota'){edit.nd=v.date;location.hash='giorno-'+v.date}else render()}
  }
  else if(k==='st'){const id=v.id||uid();if(await put('students',id,{n:v.n.trim(),l:+v.l,o:v.o.trim()})){edit.st=null;toast('Salvato');render()}}
  else if(k==='df'){if(await put('diff',uid(),{u:v.u,t:v.t.trim(),d:v.d,r:false}))toast('Aggiunto')}
